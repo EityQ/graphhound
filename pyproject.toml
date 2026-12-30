@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "graphhound"
+version = "0.1.0"
+description = "Attack-path graph analysis: shortest paths to high-value targets, choke-point ranking, remediation what-if simulation."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "EityQ" }]
+
+[project.scripts]
+graphhound = "graphhound.cli:main"
+
+[tool.setuptools]
+packages = ["graphhound"]
