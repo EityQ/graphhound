@@ -1,0 +1,496 @@
+{
+  "name": "synthetic.local (seed 42)",
+  "nodes": [
+    {
+      "id": "quentin",
+      "type": "user"
+    },
+    {
+      "id": "mallory",
+      "type": "user"
+    },
+    {
+      "id": "judy",
+      "type": "user"
+    },
+    {
+      "id": "zeke",
+      "type": "user"
+    },
+    {
+      "id": "ted",
+      "type": "user"
+    },
+    {
+      "id": "grace",
+      "type": "user"
+    },
+    {
+      "id": "frank",
+      "type": "user"
+    },
+    {
+      "id": "karl",
+      "type": "user"
+    },
+    {
+      "id": "peggy",
+      "type": "user"
+    },
+    {
+      "id": "wendy",
+      "type": "user"
+    },
+    {
+      "id": "laura",
+      "type": "user"
+    },
+    {
+      "id": "sybil",
+      "type": "user"
+    },
+    {
+      "id": "bob",
+      "type": "user"
+    },
+    {
+      "id": "olivia",
+      "type": "user"
+    },
+    {
+      "id": "xavier",
+      "type": "user"
+    },
+    {
+      "id": "niaj",
+      "type": "user"
+    },
+    {
+      "id": "carol",
+      "type": "user"
+    },
+    {
+      "id": "rupert",
+      "type": "user"
+    },
+    {
+      "id": "yvonne",
+      "type": "user"
+    },
+    {
+      "id": "erin",
+      "type": "user"
+    },
+    {
+      "id": "victor",
+      "type": "user"
+    },
+    {
+      "id": "heidi",
+      "type": "user"
+    },
+    {
+      "id": "ivan",
+      "type": "user"
+    },
+    {
+      "id": "alice",
+      "type": "user"
+    },
+    {
+      "id": "svc_backup",
+      "type": "service"
+    },
+    {
+      "id": "Finance Users",
+      "type": "group"
+    },
+    {
+      "id": "HR Users",
+      "type": "group"
+    },
+    {
+      "id": "Engineering Users",
+      "type": "group"
+    },
+    {
+      "id": "Sales Users",
+      "type": "group"
+    },
+    {
+      "id": "Marketing Users",
+      "type": "group"
+    },
+    {
+      "id": "Support Users",
+      "type": "group"
+    },
+    {
+      "id": "Operations Users",
+      "type": "group"
+    },
+    {
+      "id": "Helpdesk",
+      "type": "group"
+    },
+    {
+      "id": "IT Support",
+      "type": "group"
+    },
+    {
+      "id": "Server Operators",
+      "type": "group"
+    },
+    {
+      "id": "Workstation Admins",
+      "type": "group"
+    },
+    {
+      "id": "Backup Operators",
+      "type": "group"
+    },
+    {
+      "id": "Domain Admins",
+      "type": "group",
+      "high_value": true
+    },
+    {
+      "id": "Enterprise Admins",
+      "type": "group",
+      "high_value": true
+    },
+    {
+      "id": "WS01",
+      "type": "computer"
+    },
+    {
+      "id": "WS02",
+      "type": "computer"
+    },
+    {
+      "id": "WS03",
+      "type": "computer"
+    },
+    {
+      "id": "WS04",
+      "type": "computer"
+    },
+    {
+      "id": "WS05",
+      "type": "computer"
+    },
+    {
+      "id": "WS06",
+      "type": "computer"
+    },
+    {
+      "id": "WS07",
+      "type": "computer"
+    },
+    {
+      "id": "WS08",
+      "type": "computer"
+    },
+    {
+      "id": "WS09",
+      "type": "computer"
+    },
+    {
+      "id": "WS10",
+      "type": "computer"
+    },
+    {
+      "id": "SRV-FILE01",
+      "type": "computer"
+    },
+    {
+      "id": "SRV-APP01",
+      "type": "computer"
+    },
+    {
+      "id": "SRV-SQL01",
+      "type": "computer"
+    },
+    {
+      "id": "DC01",
+      "type": "computer"
+    }
+  ],
+  "edges": [
+    {
+      "source": "quentin",
+      "target": "Marketing Users",
+      "type": "MemberOf"
+    },
+    {
+      "source": "mallory",
+      "target": "Engineering Users",
+      "type": "MemberOf"
+    },
+    {
+      "source": "judy",
+      "target": "Operations Users",
+      "type": "MemberOf"
+    },
+    {
+      "source": "zeke",
+      "target": "Operations Users",
+      "type": "MemberOf"
+    },
+    {
+      "source": "ted",
+      "target": "Finance Users",
+      "type": "MemberOf"
+    },
+    {
+      "source": "grace",
+      "target": "Operations Users",
+      "type": "MemberOf"
+    },
+    {
+      "source": "frank",
+      "target": "Operations Users",
+      "type": "MemberOf"
+    },
+    {
+      "source": "karl",
+      "target": "HR Users",
+      "type": "MemberOf"
+    },
+    {
+      "source": "peggy",
+      "target": "Support Users",
+      "type": "MemberOf"
+    },
+    {
+      "source": "wendy",
+      "target": "Sales Users",
+      "type": "MemberOf"
+    },
+    {
+      "source": "laura",
+      "target": "Engineering Users",
+      "type": "MemberOf"
+    },
+    {
+      "source": "sybil",
+      "target": "Engineering Users",
+      "type": "MemberOf"
+    },
+    {
+      "source": "bob",
+      "target": "HR Users",
+      "type": "MemberOf"
+    },
+    {
+      "source": "olivia",
+      "target": "HR Users",
+      "type": "MemberOf"
+    },
+    {
+      "source": "xavier",
+      "target": "Operations Users",
+      "type": "MemberOf"
+    },
+    {
+      "source": "niaj",
+      "target": "Engineering Users",
+      "type": "MemberOf"
+    },
+    {
+      "source": "carol",
+      "target": "Finance Users",
+      "type": "MemberOf"
+    },
+    {
+      "source": "rupert",
+      "target": "Finance Users",
+      "type": "MemberOf"
+    },
+    {
+      "source": "yvonne",
+      "target": "Sales Users",
+      "type": "MemberOf"
+    },
+    {
+      "source": "erin",
+      "target": "Finance Users",
+      "type": "MemberOf"
+    },
+    {
+      "source": "victor",
+      "target": "Engineering Users",
+      "type": "MemberOf"
+    },
+    {
+      "source": "heidi",
+      "target": "Operations Users",
+      "type": "MemberOf"
+    },
+    {
+      "source": "ivan",
+      "target": "Engineering Users",
+      "type": "MemberOf"
+    },
+    {
+      "source": "alice",
+      "target": "Marketing Users",
+      "type": "MemberOf"
+    },
+    {
+      "source": "peggy",
+      "target": "Helpdesk",
+      "type": "MemberOf"
+    },
+    {
+      "source": "mallory",
+      "target": "Helpdesk",
+      "type": "MemberOf"
+    },
+    {
+      "source": "xavier",
+      "target": "Helpdesk",
+      "type": "MemberOf"
+    },
+    {
+      "source": "rupert",
+      "target": "IT Support",
+      "type": "MemberOf"
+    },
+    {
+      "source": "zeke",
+      "target": "IT Support",
+      "type": "MemberOf"
+    },
+    {
+      "source": "bob",
+      "target": "Server Operators",
+      "type": "MemberOf"
+    },
+    {
+      "source": "Helpdesk",
+      "target": "IT Support",
+      "type": "MemberOf"
+    },
+    {
+      "source": "IT Support",
+      "target": "Workstation Admins",
+      "type": "MemberOf"
+    },
+    {
+      "source": "Backup Operators",
+      "target": "svc_backup",
+      "type": "GenericAll"
+    },
+    {
+      "source": "svc_backup",
+      "target": "Domain Admins",
+      "type": "DCSync"
+    },
+    {
+      "source": "Server Operators",
+      "target": "SRV-FILE01",
+      "type": "AdminTo"
+    },
+    {
+      "source": "Server Operators",
+      "target": "SRV-APP01",
+      "type": "AdminTo"
+    },
+    {
+      "source": "Workstation Admins",
+      "target": "SRV-SQL01",
+      "type": "CanRDP"
+    },
+    {
+      "source": "Domain Admins",
+      "target": "DC01",
+      "type": "AdminTo"
+    },
+    {
+      "source": "Domain Admins",
+      "target": "Enterprise Admins",
+      "type": "MemberOf"
+    },
+    {
+      "source": "quentin",
+      "target": "Backup Operators",
+      "type": "AddMember"
+    },
+    {
+      "source": "IT Support",
+      "target": "bob",
+      "type": "ForceChangePassword"
+    },
+    {
+      "source": "WS04",
+      "target": "judy",
+      "type": "HasSession"
+    },
+    {
+      "source": "WS05",
+      "target": "rupert",
+      "type": "HasSession"
+    },
+    {
+      "source": "WS02",
+      "target": "wendy",
+      "type": "HasSession"
+    },
+    {
+      "source": "WS04",
+      "target": "victor",
+      "type": "HasSession"
+    },
+    {
+      "source": "WS02",
+      "target": "erin",
+      "type": "HasSession"
+    },
+    {
+      "source": "WS07",
+      "target": "sybil",
+      "type": "HasSession"
+    },
+    {
+      "source": "WS05",
+      "target": "frank",
+      "type": "HasSession"
+    },
+    {
+      "source": "WS08",
+      "target": "alice",
+      "type": "HasSession"
+    },
+    {
+      "source": "WS06",
+      "target": "mallory",
+      "type": "HasSession"
+    },
+    {
+      "source": "WS03",
+      "target": "laura",
+      "type": "HasSession"
+    },
+    {
+      "source": "SRV-FILE01",
+      "target": "rupert",
+      "type": "HasSession"
+    },
+    {
+      "source": "SRV-APP01",
+      "target": "svc_backup",
+      "type": "HasSession"
+    },
+    {
+      "source": "Engineering Users",
+      "target": "WS04",
+      "type": "CanRDP"
+    },
+    {
+      "source": "Operations Users",
+      "target": "WS05",
+      "type": "CanRDP"
+    }
+  ]
+}
