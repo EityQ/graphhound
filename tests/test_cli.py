@@ -100,5 +100,86 @@ class CliTests(unittest.TestCase):
             load_environment(path)
 
 
+class MaxCostTests(unittest.TestCase):
+    """--max-cost filter on the paths command.
+
+    Synthetic graph with two routes alice -> Domain Admins:
+    via mid (cost 2.0) and direct (cost 5.0).
+    """
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.env_file = os.path.join(self.tmp.name, "env.json")
+        with open(self.env_file, "w", encoding="utf-8") as fh:
+            json.dump({
+                "nodes": [
+                    {"id": "alice", "type": "user"},
+                    {"id": "mid", "type": "group"},
+                    {"id": "Domain Admins", "type": "group",
+                     "high_value": True},
+                ],
+                "edges": [
+                    {"source": "alice", "target": "mid",
+                     "type": "MemberOf", "weight": 1.0},
+                    {"source": "mid", "target": "Domain Admins",
+                     "type": "MemberOf", "weight": 1.0},
+                    {"source": "alice", "target": "Domain Admins",
+                     "type": "GenericAll", "weight": 5.0},
+                ],
+            }, fh)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def paths(self, *extra):
+        return run(["paths", self.env_file, "--from", "alice",
+                    "--to", "Domain Admins"] + list(extra))
+
+    def test_max_cost_filters_all_paths(self):
+        code, out, _ = self.paths("--all", "--max-cost", "3", "--json")
+        self.assertEqual(code, 0)
+        data = json.loads(out)
+        self.assertEqual([p["cost"] for p in data["paths"]], [2.0])
+
+    def test_max_cost_boundary_equal_included(self):
+        code, out, _ = self.paths("--all", "--max-cost", "2", "--json")
+        self.assertEqual(code, 0)
+        self.assertEqual(len(json.loads(out)["paths"]), 1)
+        code, out, _ = self.paths("--max-cost", "2")
+        self.assertEqual(code, 0)
+        self.assertIn("weighted cost 2.0", out)
+
+    def test_max_cost_excludes_shortest_path(self):
+        code, out, _ = self.paths("--max-cost", "1.5")
+        self.assertEqual(code, 1)
+        self.assertIn("no path from alice to Domain Admins "
+                      "with cost <= 1.5", out)
+
+    def test_max_cost_json_reports_filter(self):
+        code, out, _ = self.paths("--max-cost", "1.5", "--json")
+        self.assertEqual(code, 1)
+        data = json.loads(out)
+        self.assertEqual(data["max_cost"], 1.5)
+        self.assertIsNone(data["path"])
+        code, out, _ = self.paths("--all", "--max-cost", "10", "--json")
+        self.assertEqual(code, 0)
+        data = json.loads(out)
+        self.assertEqual(data["max_cost"], 10.0)
+        self.assertEqual(sorted(p["cost"] for p in data["paths"]),
+                         [2.0, 5.0])
+
+    def test_max_cost_invalid_values_exit_2(self):
+        for bad in ("0", "-1", "abc", "nan", "inf"):
+            with self.subTest(value=bad):
+                out, err = io.StringIO(), io.StringIO()
+                with redirect_stdout(out), redirect_stderr(err):
+                    with self.assertRaises(SystemExit) as ctx:
+                        main(["paths", self.env_file, "--from", "alice",
+                              "--to", "Domain Admins",
+                              "--max-cost", bad])
+                self.assertEqual(ctx.exception.code, 2)
+                self.assertIn("--max-cost", err.getvalue())
+
+
 if __name__ == "__main__":
     unittest.main()
