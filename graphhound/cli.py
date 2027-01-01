@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import math
 import sys
 
 from . import __version__
@@ -13,6 +14,7 @@ EPILOG = """examples:
   graphhound analyze examples/corp.json
   graphhound paths examples/corp.json --from alice --to "Domain Admins"
   graphhound paths examples/corp.json --from alice --to "Domain Admins" --all
+  graphhound paths examples/corp.json --from alice --to "Domain Admins" --max-cost 10
   graphhound choke examples/corp.json --top 5
   graphhound whatif examples/corp.json --remove-edge "Helpdesk->IT Support"
   graphhound whatif examples/corp.json --remove-node SRV-FILE01
@@ -43,6 +45,26 @@ def _path_dict(path, source):
         "hops": len(path),
         "cost": round(path_cost(path), 3),
     }
+
+
+def _positive_cost(text):
+    """argparse type for --max-cost: a positive, finite number."""
+    try:
+        value = float(text)
+    except ValueError:
+        raise argparse.ArgumentTypeError(
+            "--max-cost must be a positive number, got %r" % text)
+    if not math.isfinite(value) or value <= 0:
+        raise argparse.ArgumentTypeError(
+            "--max-cost must be a positive number, got %r" % text)
+    return value
+
+
+def _within_max_cost(path, max_cost):
+    """True if path passes the --max-cost filter (boundary inclusive)."""
+    if max_cost is None:
+        return True
+    return path_cost(path) <= max_cost + 1e-9
 
 
 def _summary(env, sources, targets):
@@ -131,32 +153,48 @@ def cmd_paths(env, args):
         paths, truncated = graph.all_paths(source, target,
                                            max_depth=args.max_depth,
                                            limit=args.limit)
+        paths = [p for p in paths if _within_max_cost(p, args.max_cost)]
         data = {"source": source, "target": target,
                 "paths": [_path_dict(p, source) for p in paths],
                 "truncated": truncated,
-                "max_depth": args.max_depth, "limit": args.limit}
+                "max_depth": args.max_depth, "limit": args.limit,
+                "max_cost": args.max_cost}
         if args.json:
             print(json.dumps(data, indent=2))
             return 0 if paths else 1
         if not paths:
-            print("no path from %s to %s within depth %d"
-                  % (source, target, args.max_depth))
+            if args.max_cost is not None:
+                print("no path from %s to %s with cost <= %g "
+                      "within depth %d"
+                      % (source, target, args.max_cost, args.max_depth))
+            else:
+                print("no path from %s to %s within depth %d"
+                      % (source, target, args.max_depth))
             return 1
-        print("%d path(s) from %s to %s%s:"
+        print("%d path(s) from %s to %s%s%s:"
               % (len(paths), source, target,
+                 " with cost <= %g" % args.max_cost
+                 if args.max_cost is not None else "",
                  " (truncated)" if truncated else ""))
         for i, path in enumerate(paths, 1):
             print("  %2d. [%d hops, cost %.1f] %s"
                   % (i, len(path), path_cost(path), _fmt_path(path, source)))
         return 0
     path = graph.shortest_path(source, target, weighted=not args.hops)
+    if path is not None and not _within_max_cost(path, args.max_cost):
+        path = None
     data = {"source": source, "target": target,
-            "weighted": not args.hops, "path": _path_dict(path, source)}
+            "weighted": not args.hops, "max_cost": args.max_cost,
+            "path": _path_dict(path, source)}
     if args.json:
         print(json.dumps(data, indent=2))
         return 0 if path is not None else 1
     if path is None:
-        print("no path from %s to %s" % (source, target))
+        if args.max_cost is not None:
+            print("no path from %s to %s with cost <= %g"
+                  % (source, target, args.max_cost))
+        else:
+            print("no path from %s to %s" % (source, target))
         return 1
     print("%s" % _fmt_path(path, source))
     print("%d hops, weighted cost %.1f" % (len(path), path_cost(path)))
@@ -282,6 +320,10 @@ def build_parser():
                    help="max path length for --all (default 8)")
     p.add_argument("--limit", type=int, default=100,
                    help="max paths for --all (default 100)")
+    p.add_argument("--max-cost", type=_positive_cost, default=None,
+                   metavar="N",
+                   help="only show paths with total weighted cost <= N "
+                        "(positive number; applies to --all too)")
 
     p = sub.add_parser("choke", help="rank choke-point nodes and edges")
     add_file(p)
