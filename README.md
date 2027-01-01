@@ -6,7 +6,7 @@
 
 ![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?style=flat-square&logo=python&logoColor=white)
 ![Dependencies](https://img.shields.io/badge/Dependencies-none-2EA44F?style=flat-square)
-![Tests](https://img.shields.io/badge/Tests-33%2F33%20passing-2EA44F?style=flat-square)
+![Tests](https://img.shields.io/badge/Tests-38%2F38%20passing-2EA44F?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-58A6FF?style=flat-square)
 
 </div>
@@ -36,7 +36,8 @@ network.
   the top choke points.
 - `graphhound paths env.json --from alice --to "Domain Admins"` —
   one shortest path, or `--all` to enumerate simple paths
-  (depth- and count-bounded).
+  (depth- and count-bounded). `--max-cost N` keeps only paths
+  whose total weighted cost is at most N (boundary included).
 - `graphhound choke env.json` — rank nodes and edges by exact
   remediation impact: how many source→target pairs each removal
   disconnects.
@@ -237,6 +238,7 @@ that session edge alone disconnects 30 of 34 reachable pairs.
 | `graphhound paths FILE --from A --to B` | Shortest path (weighted) |
 | `--all` | Enumerate simple paths (`--max-depth`, `--limit`) |
 | `--hops` | Fewest hops (BFS) instead of lowest cost (Dijkstra) |
+| `--max-cost N` | Only show paths with total cost ≤ N (positive number; works with `--all`/`--json`) |
 | `graphhound choke FILE` | Choke-point ranking (`--top N`) |
 | `graphhound whatif FILE --remove-node X` | Simulate node removal |
 | `--remove-edge "A->B"` | Simulate edge removal (repeatable) |
@@ -256,13 +258,14 @@ Full list of every test case: [TESTS.md](TESTS.md)
 python3 -m unittest discover -s tests -t .
 ```
 
-33/33 tests passing. Coverage includes schema parsing (both forms,
+38/38 tests passing. Coverage includes schema parsing (both forms,
 case-insensitive resolution, rejection of unknown nodes/edge types,
 duplicates, self-loops, bad weights), Dijkstra vs BFS path choice,
 bounded path enumeration, sigma counting, Brandes betweenness on a
 known graph, exact choke-point ranking including reroute cost, the
-seeded generator's determinism, and every CLI command against the
-bundled example dataset.
+seeded generator's determinism, the `--max-cost` path filter
+(including boundary and invalid-value handling), and every CLI
+command against the bundled example dataset.
 
 ## Project layout
 

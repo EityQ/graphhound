@@ -8,7 +8,7 @@ Run them yourself:
 python3 -m unittest discover -s tests -t .
 ```
 
-**33 tests total.**
+**38 tests total.**
 
 ## tests.test_cli.CliTests
 
@@ -24,6 +24,14 @@ python3 -m unittest discover -s tests -t .
 - `test_unknown_node_exit_1`
 - `test_whatif_remove_edge`
 - `test_whatif_remove_node`
+
+## tests.test_cli.MaxCostTests
+
+- `test_max_cost_boundary_equal_included`
+- `test_max_cost_excludes_shortest_path`
+- `test_max_cost_filters_all_paths`
+- `test_max_cost_invalid_values_exit_2`
+- `test_max_cost_json_reports_filter`
 
 ## tests.test_graph.ChokeTests
 
